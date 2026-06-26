@@ -1,0 +1,143 @@
+/* ============================================================
+   Design tokens — extracted from the Figma frame
+   "Editing: …CNN Politics" (node 1984:25458)
+   Values are raw hex (the design used no Figma variables).
+   ============================================================ */
+:root {
+  /* Brand */
+  --cnn-red: #cc0000;
+  --cnn-magenta: #bc0d80;
+
+  /* Surfaces */
+  --color-bg: #ffffff;
+  --color-bg-subtle: #f8f8f8;
+  --color-bg-muted: #f2f2f2;
+  --color-bg-pill: #eeeeee;
+  --color-toolbar: #0c0c0c;
+  --color-toolbar-2: #1a1a1a;
+  --color-footer: #0c0c0c;
+
+  /* Text */
+  --color-text: #0c0c0c;
+  --color-text-secondary: #6e6e6e;
+  --color-text-tertiary: #8c8c8c;
+  --color-text-inverse: #ffffff;
+  --color-link: #0645ad;
+
+  /* Lines / borders */
+  --color-border: #e6e6e6;
+  --color-border-strong: #cccccc;
+  --color-divider: #d9d9d9;
+
+  /* Status / utility */
+  --color-publish: #607d8b;
+  --color-publish-strong: #cc0000;
+  --color-focus: #1a73e8;
+  --color-success: #0a7c42;
+
+  /* Shadows */
+  --shadow-card: 0 1px 1.5px rgba(49, 27, 146, 0.12);
+  --shadow-toolbar: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-pop: 0 6px 24px rgba(0, 0, 0, 0.18);
+
+  /* Radii */
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-pill: 18px;
+
+  /* Layout */
+  --content-max: 1440px;
+  --article-col: 660px;
+  --toolbar-h: 56px;
+
+  /* Type families (CNN Sans is proprietary → graceful fallbacks) */
+  --font-sans: "CNN Sans Display", "Noto Sans", system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Noto Serif", Georgia, "Times New Roman", serif;
+  --font-icon: "Material Icons";
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #e9e9e9;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Material icon helper */
+.mi {
+  font-family: var(--font-icon);
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Accessible visually-hidden text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 200;
+  background: #fff;
+  color: var(--color-text);
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-pop);
+  font-weight: 600;
+  transition: top 0.18s ease;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Global focus-visible treatment for keyboard users */
+:where(a, button, input, [tabindex], [role="tab"], [role="menuitem"]):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+button {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
